@@ -16,20 +16,24 @@ import requests
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(dotenv_path=os.path.join(BASE_DIR, ".env"), override=True)
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "").strip()
+def get_setting(name, default=""):
+    try:
+        return str(st.secrets.get(name, os.getenv(name, default))).strip()
+    except Exception:
+        return os.getenv(name, default).strip()
 
-DEFAULT_MODEL = os.getenv(
-    "GROQ_MODEL", "openai/gpt-oss-120b"
-).strip()
 
-TRANSCRIPTION_MODEL = os.getenv(
-    "GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo"
-).strip()
+GROQ_API_KEY = get_setting("GROQ_API_KEY")
+TAVILY_API_KEY = get_setting("TAVILY_API_KEY")
 
-ENABLE_WEB_SEARCH = os.getenv("ENABLE_WEB_SEARCH", "true").lower() == "true"
-AI_CACHE_TTL = int(os.getenv("AI_CACHE_TTL_SECONDS", "86400"))
+DEFAULT_MODEL = get_setting("GROQ_MODEL", "openai/gpt-oss-120b")
+TRANSCRIPTION_MODEL = get_setting(
+    "GROQ_TRANSCRIPTION_MODEL",
+    "whisper-large-v3-turbo"
+)
 
+ENABLE_WEB_SEARCH = get_setting("ENABLE_WEB_SEARCH", "true").lower() == "true"
+AI_CACHE_TTL = int(get_setting("AI_CACHE_TTL_SECONDS", "86400"))
 
 st.set_page_config(
     page_title="AI Personal Tutor",
