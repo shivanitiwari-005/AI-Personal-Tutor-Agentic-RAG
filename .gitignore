@@ -1,0 +1,12 @@
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+progress.db
+data/progress.db
+data/study_materials/
